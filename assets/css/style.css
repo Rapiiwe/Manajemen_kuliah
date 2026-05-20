@@ -1,0 +1,432 @@
+/* --- NEOBRUTALISM SUPERHERO COMIC DESIGN SYSTEM --- */
+
+:root {
+    --comic-yellow: #FFE600;
+    --comic-blue: #0066FF;
+    --comic-red: #FF3333;
+    --comic-green: #00CC66;
+    --comic-orange: #FF8800;
+    --comic-purple: #9A26FF;
+    --comic-dark: #1A1A1A;
+    --comic-paper: #FFFDF5;
+    
+    --neo-border-width: 3px;
+    --neo-border: var(--neo-border-width) solid var(--comic-dark);
+    --neo-shadow-offset-sm: 3px;
+    --neo-shadow-offset: 6px;
+    --neo-shadow-offset-lg: 10px;
+    
+    --neo-shadow-sm: var(--neo-shadow-offset-sm) var(--neo-shadow-offset-sm) 0px var(--comic-dark);
+    --neo-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0px var(--comic-dark);
+    --neo-shadow-lg: var(--neo-shadow-offset-lg) var(--neo-shadow-offset-lg) 0px var(--comic-dark);
+    
+    --transition-speed: 0.15s;
+}
+
+/* Base styling with halftone print effect */
+body {
+    background-color: #FAF8F0;
+    background-image: radial-gradient(#E2DFC8 15%, transparent 16%),
+                      radial-gradient(#E2DFC8 15%, transparent 16%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--comic-dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, .font-comic {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    color: var(--comic-dark);
+}
+
+/* Sidebar Styling - Superhero Yellow Box */
+#wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 280px;
+    background-color: var(--comic-yellow);
+    border-right: 4px solid var(--comic-dark);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    flex-shrink: 0;
+}
+
+#page-content-wrapper {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+/* Navigation Button Brutalism Styling */
+.nav-btn {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    color: var(--comic-dark) !important;
+    text-decoration: none !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #fff;
+    border: var(--neo-border);
+    border-radius: 8px;
+    box-shadow: var(--neo-shadow-sm);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.nav-btn i {
+    font-size: 1.25rem;
+    margin-right: 12px;
+    -webkit-text-stroke: 0.5px var(--comic-dark);
+}
+
+.nav-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--comic-dark);
+    background-color: var(--comic-paper);
+}
+
+.nav-btn.active {
+    background-color: var(--comic-blue);
+    color: #fff !important;
+    box-shadow: var(--neo-shadow-sm);
+}
+
+.nav-btn.active i {
+    color: var(--comic-yellow);
+    -webkit-text-stroke: 0.5px var(--comic-dark);
+}
+
+.nav-btn-danger {
+    background-color: var(--comic-red);
+    color: #fff !important;
+}
+
+.nav-btn-danger:hover {
+    background-color: #ff1a1a;
+}
+
+/* Comic Styled Neobrutalism Cards */
+.card, .neo-card {
+    background-color: #fff;
+    border: var(--neo-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--neo-shadow) !important;
+    margin-bottom: 20px;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    position: relative;
+    overflow: visible;
+}
+
+.card:hover, .neo-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0px var(--comic-dark) !important;
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: var(--neo-border) !important;
+    font-weight: 800;
+    padding: 16px 20px;
+}
+
+/* Comic Starburst and Highlights */
+.starburst {
+    background-color: var(--comic-yellow);
+    border: var(--neo-border);
+    border-radius: 8px;
+    display: inline-block;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    transform: rotate(-3deg);
+    box-shadow: var(--neo-shadow-sm);
+    animation: boomPulse 2s infinite alternate;
+}
+
+@keyframes boomPulse {
+    0% { transform: rotate(-3deg) scale(1); }
+    100% { transform: rotate(1deg) scale(1.05); }
+}
+
+/* Buttons Neobrutalism Comic Colors */
+.btn {
+    border: var(--neo-border) !important;
+    border-radius: 8px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif;
+    box-shadow: var(--neo-shadow-sm) !important;
+    padding: 10px 18px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--comic-dark) !important;
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--comic-dark) !important;
+}
+
+.btn-primary {
+    background-color: var(--comic-blue) !important;
+    border-color: var(--comic-dark) !important;
+    color: #fff !important;
+}
+
+.btn-success {
+    background-color: var(--comic-green) !important;
+    border-color: var(--comic-dark) !important;
+    color: var(--comic-dark) !important;
+}
+
+.btn-warning {
+    background-color: var(--comic-yellow) !important;
+    border-color: var(--comic-dark) !important;
+    color: var(--comic-dark) !important;
+}
+
+.btn-danger {
+    background-color: var(--comic-red) !important;
+    border-color: var(--comic-dark) !important;
+    color: #fff !important;
+}
+
+.btn-info {
+    background-color: var(--comic-purple) !important;
+    border-color: var(--comic-dark) !important;
+    color: #fff !important;
+}
+
+.btn-light {
+    background-color: var(--comic-paper) !important;
+    border-color: var(--comic-dark) !important;
+    color: var(--comic-dark) !important;
+}
+
+.btn-outline-secondary {
+    background-color: #fff !important;
+    color: var(--comic-dark) !important;
+    border-color: var(--comic-dark) !important;
+}
+
+/* Comic Speech Bubble Alerts */
+.comic-bubble {
+    background-color: var(--comic-yellow);
+    border: var(--neo-border);
+    border-radius: 12px;
+    padding: 15px;
+    color: var(--comic-dark);
+    font-weight: 700;
+    box-shadow: var(--neo-shadow-sm);
+    position: relative;
+    margin-bottom: 25px;
+    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.comic-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 30px;
+    border-width: 15px 15px 0;
+    border-style: solid;
+    border-color: var(--comic-yellow) transparent;
+    display: block;
+    width: 0;
+    z-index: 1;
+}
+
+.comic-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -19px;
+    left: 28px;
+    border-width: 17px 17px 0;
+    border-style: solid;
+    border-color: var(--comic-dark) transparent;
+    display: block;
+    width: 0;
+    z-index: 0;
+}
+
+/* Form Styling */
+.form-control, .form-select {
+    border: var(--neo-border) !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    background-color: #fff !important;
+    color: var(--comic-dark) !important;
+    box-shadow: var(--neo-shadow-sm) !important;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    outline: none;
+    box-shadow: 5px 5px 0px var(--comic-dark) !important;
+    background-color: var(--comic-paper) !important;
+    transform: translate(-2px, -2px);
+}
+
+/* Tables in Comic brutalism */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: var(--neo-border) !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: var(--neo-shadow-sm);
+}
+
+.table thead th {
+    background-color: var(--comic-yellow) !important;
+    color: var(--comic-dark) !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif;
+    border-bottom: var(--neo-border) !important;
+    border-right: var(--neo-border) !important;
+    padding: 15px;
+}
+
+.table thead th:last-child {
+    border-right: none !important;
+}
+
+.table tbody td {
+    padding: 15px;
+    border-bottom: 2px solid var(--comic-dark) !important;
+    border-right: 2px solid var(--comic-dark) !important;
+    font-weight: 600;
+    background-color: #fff !important;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.table tbody td:last-child {
+    border-right: none !important;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: var(--comic-paper) !important;
+}
+
+/* Badges in Comic Brutalism */
+.badge {
+    border: 2px solid var(--comic-dark);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 6px 12px !important;
+    border-radius: 6px !important;
+    box-shadow: 2px 2px 0px var(--comic-dark);
+}
+
+/* Dynamic Animation classes */
+.content-animate {
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    70% { transform: scale(0.9); opacity: 0.9; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Badge specific color presets */
+.badge-hadir, .badge-success {
+    background-color: var(--comic-green) !important;
+    color: var(--comic-dark) !important;
+}
+
+.badge-sakit, .badge-warning {
+    background-color: var(--comic-yellow) !important;
+    color: var(--comic-dark) !important;
+}
+
+.badge-izin, .badge-info {
+    background-color: var(--comic-purple) !important;
+    color: #fff !important;
+}
+
+.badge-alpa, .badge-danger {
+    background-color: var(--comic-red) !important;
+    color: #fff !important;
+}
+
+.badge-blue, .badge-primary {
+    background-color: var(--comic-blue) !important;
+    color: #fff !important;
+}
+
+/* Custom inputs for KRS choices */
+.custom-checkbox {
+    width: 24px;
+    height: 24px;
+    border: var(--neo-border) !important;
+    border-radius: 6px !important;
+    box-shadow: 2px 2px 0px var(--comic-dark) !important;
+    cursor: pointer;
+}
+
+.custom-checkbox:checked {
+    background-color: var(--comic-yellow) !important;
+    border-color: var(--comic-dark) !important;
+}
+
+/* Micro-animations */
+.hover-grow {
+    transition: transform var(--transition-speed) ease;
+}
+
+.hover-grow:hover {
+    transform: scale(1.05) rotate(1deg);
+}
+
+.shake-on-hover:hover {
+    animation: shake 0.3s ease infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
